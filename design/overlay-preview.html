@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-demand widgets</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --mono: "DejaVu Sans Mono", monospace;
+      --secondary: #adb7c6;
+      --rule: #323945;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 12% 0%, #19232f, transparent 50%), #0c1016;
+      min-height: 100vh;
+      color: #f4f6fa;
+      font: 15px/1.6 system-ui, sans-serif;
+    }
+    main { width: min(1216px, 94%); margin: auto; padding: 7vh 0 }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px }
+    header { justify-content: space-between }
+    .brand, .caption, .headings, .tile::before {
+      font: 600 11px/1.6 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--secondary);
+    }
+    .brand { color: #b6daff; display: flex; align-items: center; gap: 15px }
+    .brand::before {
+      content: "";
+      width: 21px;
+      height: 17px;
+      transform: skew(-23deg);
+      background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+    }
+    h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.1; letter-spacing: -.05em; margin: 18px 0 12px }
+    p { margin: 0; color: var(--secondary) }
+    .matrix { margin: 44px 0 24px }
+    .row {
+      display: grid;
+      grid-template-columns: 100px 96px 288px 512px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+    .headings { text-align: center; padding-bottom: 14px }
+    .headings span:first-child { text-align: left }
+    .abyss { --bg: #091624; --fg: #daebf9; --accent: #86c9f5; --border: #365372 }
+    .predator { --bg: #100b0f; --fg: #fbebdb; --accent: #f53948; --border: #542430 }
+    .silence { --bg: #040405; --fg: #e7e7e9; --accent: #ee3e4d; --border: #29292f }
+    section {
+      min-height: 116px;
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      background: radial-gradient(#ffffff09 1px, transparent 1px) 0 0/14px 14px, #1b212b;
+    }
+    h2 { font-size: 16px; font-weight: 550; letter-spacing: -.02em; margin: 0 }
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 5px;
+      margin-top: 9px;
+      background: linear-gradient(90deg, var(--bg) 33%, var(--accent) 33% 67%, var(--fg) 67%);
+    }
+    .widget {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--fg);
+      font: 13px/1 var(--mono);
+      gap: 2ch;
+    }
+    .zero { width: 96px; height: 30px; border-left: 3px solid var(--accent) }
+    .core { width: 288px; height: 42px; border: 1px solid var(--border); border-radius: 12px }
+    .pulse { width: 512px; height: 48px; border: 2px solid var(--accent); border-radius: 8px }
+    time { font: bold 16px/1 var(--mono) }
+    .core time { font-size: 19px }
+    .pulse time { font-size: 21px }
+    .battery, b { color: var(--accent) }
+    .resource { margin-left: calc(20px - 2ch) }
+    b { font-size: 12px }
+    footer { font-size: 13px }
+    @media (max-width: 1140px) {
+      main { width: min(752px, 94%) }
+      .headings { display: none }
+      section.row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px }
+      .tile { display: grid; grid-template-columns: minmax(64px, 1fr) 512px; align-items: center }
+      .tile::before { content: attr(data-mode) }
+    }
+    @media (max-width: 680px) {
+      .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
+      .widget { max-width: 100%; height: auto; min-height: 42px; flex-wrap: wrap; padding: 10px; gap: 10px }
+      .zero { min-height: 30px; padding: 6px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand">Desktop profiles</span>
+    <span class="caption">Static mockup · Sample data</span>
+  </header>
+  <h1>On-demand widgets</h1>
+  <p>Compare the three profiles in each palette. These are offline illustrations, not screenshots.</p>
+  <div class="matrix">
+    <div class="row headings">
+      <span>Theme</span><span>Zero</span><span>Core</span><span>Pulse</span>
+    </div>
+    <section class="row abyss">
+      <h2>Abyss</h2>
+      <div class="tile" data-mode="Zero"><div class="widget zero"><time>18:42</time></div></div>
+      <div class="tile" data-mode="Core"><div class="widget core">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+      </div></div>
+      <div class="tile" data-mode="Pulse"><div class="widget pulse">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+        <span class="resource"><b>CPU </b>12%</span><span class="resource"><b>RAM </b>38%</span>
+      </div></div>
+    </section>
+    <section class="row predator">
+      <h2>Predator</h2>
+      <div class="tile" data-mode="Zero"><div class="widget zero"><time>18:42</time></div></div>
+      <div class="tile" data-mode="Core"><div class="widget core">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+      </div></div>
+      <div class="tile" data-mode="Pulse"><div class="widget pulse">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+        <span class="resource"><b>CPU </b>12%</span><span class="resource"><b>RAM </b>38%</span>
+      </div></div>
+    </section>
+    <section class="row silence">
+      <h2>Silence</h2>
+      <div class="tile" data-mode="Zero"><div class="widget zero"><time>18:42</time></div></div>
+      <div class="tile" data-mode="Core"><div class="widget core">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+      </div></div>
+      <div class="tile" data-mode="Pulse"><div class="widget pulse">
+        <span>2026-12-23</span><time>18:42</time><span class="battery">BAT 84%</span>
+        <span class="resource"><b>CPU </b>12%</span><span class="resource"><b>RAM </b>38%</span>
+      </div></div>
+    </section>
+  </div>
+  <footer>
+    <p>Battery appears only when available. With motion enabled, Pulse adds seconds and a CPU meter.</p>
+  </footer>
+</main>
+</body>
+</html>

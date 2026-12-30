@@ -1,0 +1,72 @@
+* {
+    font: "Sans {{font}}";
+    background-color: transparent;
+    text-color: {{ink}};
+    border-color: {{rule}};
+}
+window {
+    location: center;
+    anchor: center;
+    width: calc(92% min {{width}}em);
+    background-color: {{panel}};
+    border: {{border}}px;
+    border-color: {{frame}};
+    border-radius: {{radius}}px;
+    padding: {{pad}}px;
+}
+mainbox {
+    children: [ inputbar, message, listview, textbox-hint ];
+    spacing: 8px;
+}
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 10px;
+    padding: 0px 0px 9px 0px;
+    border: 0px 0px 1px 0px;
+}
+prompt {
+    font: "Sans Bold {{title}}";
+    text-color: {{heading}};
+}
+entry {
+    placeholder: "Filter";
+    placeholder-color: {{ink}};
+    vertical-align: 0.5;
+}
+message { padding: 0px 2px; }
+listview {
+    lines: {{rows}};
+    columns: 1;
+    fixed-height: true;
+    dynamic: false;
+    cycle: false;
+    scrollbar: false;
+    spacing: 2px;
+    border: 0px;
+}
+element {
+    children: [ element-text ];
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+element normal.normal, element alternate.normal {
+    background-color: {{panel}};
+    text-color: {{ink}};
+}
+element selected.normal {
+    background-color: {{focus}};
+    text-color: {{focus-ink}};
+}
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    highlight: bold underline;
+}
+textbox-hint {
+    expand: false;
+    content: "Enter  Select     Esc  Close";
+    font: "Sans 9";
+    text-color: {{heading}};
+    padding: 8px 2px 0px 2px;
+    border: 1px 0px 0px 0px;
+}
